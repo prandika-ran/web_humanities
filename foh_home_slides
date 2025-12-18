@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  .carousel {
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .track {
+    display: flex;
+    transition: transform 0.6s ease;
+  }
+
+  .slide {
+    flex: 0 0 33.333%;
+    padding: 5px;
+    box-sizing: border-box;
+  }
+
+  .slide img {
+    width: 100%;
+    border-radius: 8px;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="carousel">
+  <div class="track" id="track">
+    <div class="slide"><img src="https://lh6.googleusercontent.com/FdZ3NMBzExoz8XAz7EX6YgsZYhqgkiVf05qq3wVdfDA0afCiDi-XRObn0KjnbT8odyBqiD9Qdo6ZYxC6RK5X0mI"></div>
+    <div class="slide"><img src="https://lh3.googleusercontent.com/jgtdxZnKWNkBhBOWsObKRAXgszNtpVdlVaFaW60wIRlaDV_17RTZUCcnKwsHflJSTshdlVG7LJxnPvkxnskSx0I"></div>
+    <div class="slide"><img src="https://lh5.googleusercontent.com/USJ3mTkgSankX91q-CdN8Wi6e4IydM_bx5QefDX8PEHMDyakWy6bG-6v47S4TG7j6QufHcovu3It0af4Dexo5qY"></div>
+    <div class="slide"><img src="https://lh3.googleusercontent.com/cF3OVPpQlWKvfYySOe4Ff_LtqXZ3wAwtKZ-YAWteHR8y63MPQaJvDV_d0AaOrMOtr1VQz3wY2Wes6uqA8pQZqG8"></div>
+    <div class="slide"><img src="https://lh5.googleusercontent.com/mdzvanQ1nbSVd_xvC5mLGl9uHRjPUeK4sH66p5xFSrlgDRhG6EIhDICIYk979WjzOa3xbgTnr56d1yqM91Y1TVk"></div>
+    <div class="slide"><img src="https://lh4.googleusercontent.com/lOQdb3IQjMDdJUAGFz74IgEqrGGLe8tmivs5tDSDuvKVmKH2ikH3mRpe-K1PcGyhsHZbOawccp-usklBGI7JVfM"></div>
+  </div>
+</div>
+
+<script>
+  const track = document.getElementById("track");
+  let index = 0;
+  const slidesToShow = 3;
+  const totalSlides = track.children.length;
+
+  setInterval(() => {
+    index++;
+    if (index > totalSlides - slidesToShow) {
+      index = 0;
+    }
+    track.style.transform = `translateX(-${index * (100 / slidesToShow)}%)`;
+  }, 2500);
+</script>
+
+</body>
+</html>
